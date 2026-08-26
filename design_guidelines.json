@@ -1,0 +1,165 @@
+{
+  "project_name": "Jyothsna HMS",
+  "domain": "Medical / Maternity & General Hospital",
+  "theme": {
+    "mode": "light",
+    "archetype": "Organic & Earthy - Custom Rose Palette",
+    "description": "Clean, minimal, professional medical UI tailored for Obstetrics & Gynaecology. Warm maternity feel without being cutesy. Emphasizes clinical clarity, high contrast for data, and task-centered workflow."
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Outfit, sans-serif",
+      "body": "Inter, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "hierarchy": {
+      "h1": "text-3xl sm:text-4xl font-bold tracking-tight text-slate-900",
+      "h2": "text-2xl sm:text-3xl font-semibold tracking-tight text-slate-800",
+      "h3": "text-xl sm:text-2xl font-medium tracking-tight text-slate-800",
+      "h4": "text-lg font-medium text-slate-700",
+      "body": "text-sm md:text-base text-slate-600 leading-relaxed",
+      "small_label": "text-xs font-semibold uppercase tracking-wider text-slate-500"
+    },
+    "rules": [
+      "Use Outfit for all Dashboard metric numbers and main section headers to add a premium touch.",
+      "Use Inter strictly for all body text, tables, inputs, and clinical data for maximum legibility.",
+      "Never center-align paragraphs or dense clinical content."
+    ]
+  },
+  "colors": {
+    "primary": "#9d1b3b",
+    "primary_hover": "#831430",
+    "accent": "#fda4af",
+    "accent_hover": "#fb7185",
+    "background": {
+      "main": "#f8fafc",
+      "card": "#ffffff",
+      "sidebar": "#9d1b3b",
+      "sidebar_hover": "#831430"
+    },
+    "text": {
+      "primary": "#0f172a",
+      "secondary": "#475569",
+      "muted": "#64748b",
+      "on_primary": "#ffffff",
+      "on_sidebar": "#ffffff"
+    },
+    "status": {
+      "active_completed_available": "#10b981",
+      "pending_reserved": "#f59e0b",
+      "urgent_overdue_occupied": "#ef4444",
+      "info": "#3b82f6"
+    },
+    "gradients": {
+      "primary_button": "bg-gradient-to-r from-[#e11d48] to-[#9d1b3b]"
+    },
+    "table": {
+      "row_even": "#ffffff",
+      "row_odd": "#f8fafc",
+      "header_bg": "#f1f5f9"
+    }
+  },
+  "layout_and_spacing": {
+    "system": "The 'Control Room' Grid tailored for healthcare.",
+    "container": "max-w-screen-2xl mx-auto",
+    "spacing_scale": "Generous paddings on cards (p-6) to let clinical data breathe. Tighter gaps (gap-4) in metric dashboards.",
+    "sidebar": {
+      "desktop": "Fixed left sidebar, 250px width, collapsible to 80px.",
+      "mobile": "Hidden on mobile, replaced by bottom navigation bar for quick access to key modules (Dashboard, OPD, IPD, More)."
+    },
+    "grid_patterns": {
+      "dashboard_metrics": "grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4",
+      "patient_details": "grid-cols-1 lg:grid-cols-3 gap-6",
+      "lab_results": "grid-cols-1 md:grid-cols-2 gap-4"
+    }
+  },
+  "surfaces_and_components": {
+    "cards": {
+      "style": "bg-white rounded-xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] border border-slate-100",
+      "hover": "hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-shadow duration-200"
+    },
+    "buttons": {
+      "primary": "bg-gradient-to-r from-[#e11d48] to-[#9d1b3b] text-white rounded-lg px-4 py-2 font-medium hover:opacity-90 transition-opacity",
+      "secondary": "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-lg px-4 py-2 font-medium transition-colors",
+      "ghost": "text-slate-600 hover:bg-slate-100 hover:text-slate-900 rounded-lg px-4 py-2 transition-colors"
+    },
+    "tables": {
+      "style": "w-full text-left border-collapse",
+      "row": "even:bg-white odd:bg-slate-50 hover:bg-slate-100/50 transition-colors border-b border-slate-100",
+      "header": "bg-slate-50 text-slate-500 font-medium text-xs uppercase tracking-wider py-3 px-4"
+    },
+    "badges": {
+      "style": "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium",
+      "green": "bg-emerald-100 text-emerald-800",
+      "yellow": "bg-amber-100 text-amber-800",
+      "red": "bg-rose-100 text-rose-800"
+    },
+    "inputs": {
+      "style": "rounded-lg border-slate-200 focus:border-[#9d1b3b] focus:ring-[#9d1b3b]/20 text-sm"
+    }
+  },
+  "modules_and_features": [
+    "Auth/Dashboard: Login page with hospital exterior background. Role-based metric cards (OPD count, Beds, Revenue, Pending labs).",
+    "Patient Registration: Auto-generated IDs (e.g., JH-2025-0001). 2-column clean form.",
+    "OPD Management: Queue list with token numbers, Doctor consultation interface with prescription builder.",
+    "Appointments: Calendar interface (doctor x date x slot) using Shadcn calendar/date picker.",
+    "IPD/Bed Allotment: Visual bed map. Grid of cards. Color-coded (Green=Available, Red=Occupied, Yellow=Reserved).",
+    "Laboratory: Test entry grids. Highlight flags (Low=Yellow, Normal=Green, High=Red).",
+    "Pharmacy: Inventory list, Low stock alerts (Red badge), Dispensing queue.",
+    "Billing: Invoice generator, PDF preview pane.",
+    "Reports/Analytics: Recharts integration for revenue and patient demographics.",
+    "Staff Management: Role assignment (Admin, Doctor, Front Desk, Pharmacist, Lab Tech, Nurse)."
+  ],
+  "ai_integration": {
+    "style": "Modal or Side Panel display",
+    "features": [
+      "Claude AI SOAP Note Generator (Subjective, Objective, Assessment, Plan)",
+      "Discharge Summary automated compiler",
+      "Drug Interaction checker (Pharmacy/Prescription)",
+      "Monthly Patient Summary insights"
+    ],
+    "ui_pattern": "A subtle floating 'AI Assistant' button (Sparkles icon) on clinical screens, opening a 400px right side-panel for contextual AI help."
+  },
+  "icons_and_media": {
+    "icon_library": "lucide-react",
+    "images": [
+      {
+        "category": "hospital_exterior",
+        "url": "https://images.pexels.com/photos/18470744/pexels-photo-18470744.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Use as a high-quality background for the Auth/Login page."
+      },
+      {
+        "category": "doctor_portrait",
+        "url": "https://images.unsplash.com/photo-1623854767648-e7bb8009f0db?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwyfHxpbmRpYW4lMjBmZW1hbGUlMjBkb2N0b3IlMjBwb3J0cmFpdHxlbnwwfHx8fDE3ODE4OTM5Nzh8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Use as the avatar for Dr. Jyothsna Rayal in the Dashboard/Header."
+      },
+      {
+        "category": "hospital_building_alt",
+        "url": "https://images.pexels.com/photos/6473188/pexels-photo-6473188.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Alternative building image for about or contact sections."
+      },
+      {
+        "category": "lab_technician",
+        "url": "https://images.pexels.com/photos/5738735/pexels-photo-5738735.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Use for the Lab Tech dashboard avatar."
+      }
+    ]
+  },
+  "accessibility_and_testing": {
+    "rules": [
+      "All interactive and key informational elements MUST include a data-testid attribute. Convention: kebab-case, role-based.",
+      "Ensure high color contrast ratio for clinical data (WCAG AA minimum).",
+      "Support keyboard navigation across complex tables and forms."
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Use Tailwind CSS and Shadcn UI components adapted for React (.js files, NOT .tsx).",
+    "Ensure the sidebar uses a dark rose background (#9d1b3b) with white text and icons. Implement mobile collapse/bottom nav.",
+    "Implement alternating row colors for all data tables.",
+    "Ensure all primary CTAs use the specified rose gradient (#e11d48 to #9d1b3b).",
+    "Use 'rounded-xl' and the specific subtle shadow for all card components.",
+    "Integrate Recharts for Analytics module. Use the primary (#9d1b3b) and accent (#fda4af) colors for chart lines/bars.",
+    "When mocking AI responses, visually distinguish AI-generated content (e.g., a subtle #fdf2f8 background for AI text blocks).",
+    "MANDATORY: Add 'data-testid' to ALL buttons, links, inputs, and key UI areas."
+  ]
+}

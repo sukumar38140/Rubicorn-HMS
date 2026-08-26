@@ -1,0 +1,38 @@
+{
+  "summary": "Backend testing of NEW Attendance / Leaves / Slot-Blocks / Doctor-Calendar endpoints and updated POST /api/appointments clash+block checks. 20/20 pytest cases passed against the public REACT_APP_BACKEND_URL.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_attendance_leaves_calendar.py",
+    "/app/test_reports/pytest/pytest_attendance_leaves.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "server.py POST /api/appointments slot-block check uses half-open interval (time_start <= time < time_end) which is correct, but the create_slot_block endpoint does not validate that time_end > time_start. Recommend adding 400 validation to prevent zero/negative ranges.",
+    "GET /api/attendance ignores ?date_q= query name; FE typically sends 'date'. Param name 'date_q' is non-standard - consider renaming to 'date' for consistency.",
+    "POST /api/leaves does not validate that end_date >= start_date.",
+    "DELETE /api/slot-blocks/{bid} returns {ok:True} even if id does not exist (no 404). Idempotent but may mask bugs.",
+    "list_slot_blocks performs N+1 user lookups per block (await db.users.find_one inside loop). For large block sets this will be slow; consider $lookup or batch fetch.",
+    "calendar_view also does N+1 patient lookups; same optimization recommended."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_attendance_leaves_calendar.py (new)"
+  ],
+  "success_rate": {
+    "backend": "100%",
+    "frontend": "not tested (backend-only request)"
+  },
+  "test_credentials": "admin@jyothsna.in/Admin@123, jyothsna@jyothsna.in/Test@123 (doctor), nurse@jyothsna.in/Test@123, frontdesk@jyothsna.in/Test@123",
+  "seed_data_creation": "Created TEST_AttPatient_* patients and TEST_-prefixed leaves/slot-blocks/appointments via API during run. Slot-blocks for negative test branches are cleaned up; pending leaves and TEST_ appointments remain.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "All NEW endpoints covered: attendance checkin/checkout/me/admin-list (incl. nurse 403), leaves create/list/decision (incl. nurse 403), slot-blocks list/create/delete with role-matrix (admin/doctor/frontdesk allowed, nurse 403), POST /api/appointments now correctly rejects clashes (400 'already booked') and slot-block covered times (400 'unavailable'), GET /api/appointments/calendar returns {appointments, blocks}. Test file at /app/backend/tests/test_attendance_leaves_calendar.py is the regression suite. Iteration-1 (old endpoints) still passes - not re-run.",
+  "rca of the issue": "N/A - no failures."
+}

@@ -1,0 +1,30 @@
+services:
+  # Backend FastAPI Service
+  - type: web
+    name: rubicorn-hms-backend
+    env: python
+    region: singapore
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DB_NAME
+        value: rubicorn_hms
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGO_URL
+        sync: false # Set your MongoDB Atlas connection URL in Render Dashboard
+
+  # Frontend React Static Site
+  - type: static
+    name: rubicorn-hms-frontend
+    env: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: build
+    envVars:
+      - key: REACT_APP_BACKEND_URL
+        fromService:
+          type: web
+          name: rubicorn-hms-backend
+          property: url
